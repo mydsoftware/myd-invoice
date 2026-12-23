@@ -1,7 +1,6 @@
-from fastapi.testclient import TestClient
-
 from app.api.v1 import health
 from app.main import app
+from fastapi.testclient import TestClient
 
 client = TestClient(app)
 
