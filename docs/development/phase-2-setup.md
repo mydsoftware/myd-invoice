@@ -8,7 +8,7 @@
 ## اجرای کامل با Docker
 1. مخزن را clone کنید.
 2. فایل نمونه محیط را به .env کپی و مقادیر محلی را تنظیم کنید.
-3. مقدار POSTGRES_PASSWORD را در محیط اجرا تنظیم کنید؛ مقدار پیش‌فرض فقط برای توسعه محلی است.
+3. مقدار POSTGRES_PASSWORD را در فایل .env تنظیم کنید؛ مقدار پیش‌فرض فقط برای توسعه محلی است.
 4. اجرا: docker compose up --build -d
 5. رابط وب: http://localhost:8080
 6. مستندات API: http://localhost:8000/docs
@@ -33,7 +33,7 @@
     npm install
     npm run dev
 
-Vite روی http://localhost:5173 اجرا می‌شود. در این حالت برای اتصال API، backend باید جداگانه اجرا شود و proxy توسعه در گام بعدی تنظیم خواهد شد.
+Vite روی http://localhost:5173 اجرا می‌شود. در این حالت Vite مسیر /api را به backend روی localhost:8000 proxy می‌کند؛ backend و PostgreSQL باید جداگانه اجرا باشند.
 
 ## تست و ممیزی محلی
     python -m pytest
@@ -46,7 +46,7 @@ Vite روی http://localhost:5173 اجرا می‌شود. در این حالت �
 - فایل .env و credentialها نباید commit شوند.
 - پورت PostgreSQL در Compose به میزبان publish نشده است.
 - endpoint زنده‌بودن به DB وابسته نیست؛ readiness اتصال DB را بررسی می‌کند.
-- migrationها به صورت کنترل‌شده اجرا می‌شوند؛ API هنگام startup schema را تغییر نمی‌دهد.
+- در Compose سرویس یک‌باره migrate پس از آماده‌شدن PostgreSQL اجرا می‌شود؛ API هنگام startup schema را تغییر نمی‌دهد.
 
 ## محدوده این فاز
 این فاز فقط زیرساخت اجرا و CI را فراهم می‌کند. هنوز login، tenant، اسناد تجاری، محاسبات مالی، Excel import/export و داده عملیاتی ساخته نشده‌اند.
