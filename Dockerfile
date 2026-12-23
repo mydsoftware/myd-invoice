@@ -6,6 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 COPY pyproject.toml ./
+COPY alembic.ini ./
 COPY backend ./backend
 RUN pip install --upgrade pip && pip install .
 EXPOSE 8000
